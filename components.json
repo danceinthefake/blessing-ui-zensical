@@ -331,6 +331,15 @@
             "outline",
             "ghost"
           ]
+        },
+        "labels": {
+          "type": "object",
+          "properties": {
+            "copy": { "type": "string" },
+            "copied": { "type": "string" },
+            "copiedLive": { "type": "string" }
+          },
+          "additionalProperties": false
         }
       },
       "required": [
