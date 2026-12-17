@@ -126,7 +126,7 @@ def _props(raw, fields):
 
 def _fallback(node, props):
     # Text nodes keep prop values out of the Markdown/HTML parser.
-    if "columns" in props:
+    if isinstance(props.get("columns"), list):
         _table_fallback(node, props)
         return
     records = (

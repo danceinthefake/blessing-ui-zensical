@@ -134,3 +134,9 @@ def test_expanded_manifest_and_rich_table_cells():
     assert 'data-bless="BlessBreadcrumb"' in html
     assert 'data-bless="BlessCollapsible"' in html
     assert "<strong>markdown</strong>" in html
+    desc_html = render(
+        ':::bless BlessDescriptions {"columns":2,"items":[{"label":"Owner","value":"Core"}]}\n:::\n\n'
+        ':::bless BlessFeatureGrid {"columns":3,"features":[{"title":"Fast","text":"Loads quickly"}]}\n:::\n'
+    )
+    assert 'data-bless="BlessDescriptions"' in desc_html
+    assert 'data-bless="BlessFeatureGrid"' in desc_html
