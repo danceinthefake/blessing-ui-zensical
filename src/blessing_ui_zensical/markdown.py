@@ -126,7 +126,33 @@ def _props(raw, fields):
 
 def _fallback(node, props):
     # Text nodes keep prop values out of the Markdown/HTML parser.
-    records = props.get("items") or props.get("steps") or props.get("rows")
+    if "columns" in props:
+        _table_fallback(node, props)
+        return
+    records = props.get("items") or props.get("steps")
     for record in records or [props]:
         line = " — ".join(str(v) for v in record.values() if isinstance(v, (str, int)))
         ET.SubElement(node, "p").text = AtomicString(line)
+
+
+def _table_fallback(node, props):
+    """Render only the configured columns, in the same order as the island."""
+    table = ET.SubElement(node, "table")
+    if props.get("caption"):
+        ET.SubElement(table, "caption").text = AtomicString(props["caption"])
+    columns = props["columns"]
+    header = ET.SubElement(ET.SubElement(table, "thead"), "tr")
+    for column in columns:
+        ET.SubElement(header, "th", scope="col").text = AtomicString(column["label"])
+
+    body = ET.SubElement(table, "tbody")
+    if not props["rows"]:
+        row = ET.SubElement(body, "tr")
+        ET.SubElement(row, "td", colspan=str(len(columns))).text = "No rows."
+        return
+    for record in props["rows"]:
+        row = ET.SubElement(body, "tr")
+        for column in columns:
+            value = record.get(column["key"])
+            text = "" if value is None else str(value)
+            ET.SubElement(row, "td").text = AtomicString(text)

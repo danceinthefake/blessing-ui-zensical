@@ -90,3 +90,23 @@ def test_extension_entrypoint():
     assert 'data-bless="BlessCard"' in markdown.markdown(
         ":::bless BlessCard\nBody\n:::", extensions=["blessing_ui"]
     )
+
+
+def test_table_fallback_uses_column_order_and_plain_text():
+    props = {
+        "caption": "Notes & drafts",
+        "columns": [
+            {"key": "count", "label": "Count"},
+            {"key": "title", "label": "Title"},
+        ],
+        "rowKey": "id",
+        "rows": [{"id": "internal", "title": "<b>**literal**</b>", "count": 0}],
+    }
+    result = render(f":::bless BlessDataTable {json.dumps(props)}\n:::")
+    fallback = result.split('data-bless-fallback="">')[1]
+    assert "internal" not in fallback
+    assert "<caption>Notes &amp; drafts</caption>" in fallback
+    assert '<th scope="col">Count</th>' in fallback
+    assert fallback.index("<td>0</td>") < fallback.index(
+        "<td>&lt;b&gt;**literal**&lt;/b&gt;</td>"
+    )

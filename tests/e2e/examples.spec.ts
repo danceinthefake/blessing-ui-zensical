@@ -133,3 +133,51 @@ test('package manager selection propagates to the second command', async ({
   )
   await expect(commands.last()).toContainText('npm run test', { timeout: 1000 })
 })
+
+test('dismissing an alert removes its layout space', async ({ page }) => {
+  await page.goto('/reading/')
+  const alert = page.locator('[data-bless="BlessAlert"]').first()
+  await alert.getByRole('button').click()
+  await expect(alert).toHaveCSS('display', 'none')
+  await expect(page.locator('.bless-alert')).toHaveCount(2)
+})
+
+test('accordion arrows fit inside the summary at phone width', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/controls/')
+  const arrows = page.locator('.bless-collapsible__chevron')
+  await expect(arrows).toHaveCount(4)
+  const clipped = await arrows.evaluateAll(
+    (nodes) =>
+      nodes.filter((arrow) => {
+        const box = arrow.getBoundingClientRect()
+        const summary = arrow.closest('summary')!.getBoundingClientRect()
+        return box.left < summary.left || box.right > summary.right
+      }).length,
+  )
+  expect(clipped).toBe(0)
+})
+
+test.describe('static tables', () => {
+  test.use({ javaScriptEnabled: false })
+  test('render column labels, visible values and empty state', async ({
+    page,
+  }) => {
+    await page.goto('/tables/')
+    const list = page.getByRole('table', { name: 'Reading list' })
+    await expect(list.getByRole('columnheader')).toHaveText([
+      'Title',
+      'Author',
+      'Pages',
+    ])
+    await expect(list.locator('tbody tr').first().getByRole('cell')).toHaveText(
+      ['Winter', 'Mira', '105'],
+    )
+    await expect(list.locator('tbody tr')).toHaveCount(7)
+    await expect(
+      page.getByRole('table', { name: 'Unassigned reviews' }),
+    ).toContainText('No rows.')
+  })
+})
