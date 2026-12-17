@@ -728,6 +728,9 @@
               "href": { "type": "string" },
               "meta": { "type": "string" },
               "badge": { "type": ["boolean", "string"] },
+              "badgeColor": {
+                "enum": ["badge", "accent", "danger", "warning", "success", "info", "text"]
+              },
               "description": { "type": "string" }
             },
             "required": ["title"],
