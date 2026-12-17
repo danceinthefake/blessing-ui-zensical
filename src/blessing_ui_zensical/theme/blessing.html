@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block fonts %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+{% endblock %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'assets/stylesheets/blessing-zensical.css' | url }}">
+{% endblock %}
+{% block scripts %}
+  {{ super() }}
+  {% if config.extra.blessing_islands | default(true) %}
+  <script type="module" src="{{ 'assets/javascripts/blessing-islands.js' | url }}"></script>
+  {% endif %}
+{% endblock %}

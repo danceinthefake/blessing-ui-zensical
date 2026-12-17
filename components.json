@@ -1,0 +1,529 @@
+{
+  "BlessAlert": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "color": {
+          "enum": [
+            "text",
+            "accent",
+            "danger",
+            "warning",
+            "success",
+            "info"
+          ]
+        },
+        "dismissible": {
+          "type": "boolean"
+        },
+        "live": {
+          "enum": [
+            "alert",
+            "status",
+            "none"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "BlessBadge": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "enum": [
+            "text",
+            "accent",
+            "danger",
+            "warning",
+            "success",
+            "info",
+            "badge"
+          ]
+        },
+        "scaled": {
+          "type": "boolean"
+        },
+        "variant": {
+          "enum": [
+            "solid",
+            "soft",
+            "outline"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "BlessCard": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "bordered": {
+          "type": "boolean"
+        },
+        "surface": {
+          "enum": [
+            "bg",
+            "surface"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "BlessEyecatch": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "kicker": {
+          "type": "string"
+        },
+        "num": {
+          "type": "string"
+        },
+        "headingLevel": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "accent": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "BlessNovelBox": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "instant": {
+          "type": "boolean"
+        },
+        "interactive": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "BlessSpoiler": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "hint": {
+          "type": "string"
+        },
+        "block": {
+          "type": "boolean"
+        },
+        "shown": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "BlessGlossary": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "definition": {
+          "type": "string"
+        },
+        "term": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "definition"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "BlessReadMore": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "open": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "BlessTabs": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "content"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "label": {
+          "type": "string"
+        },
+        "activation": {
+          "enum": [
+            "automatic",
+            "manual"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "BlessAccordion": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "content"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "type": {
+          "enum": [
+            "single",
+            "multiple"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "BlessCodeTabs": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "install": {
+          "type": "string"
+        },
+        "dev": {
+          "type": "boolean"
+        },
+        "run": {
+          "type": "string"
+        },
+        "exec": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "install"
+          ]
+        },
+        {
+          "required": [
+            "run"
+          ]
+        },
+        {
+          "required": [
+            "exec"
+          ]
+        }
+      ]
+    }
+  },
+  "BlessCopyButton": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "size": {
+          "enum": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "variant": {
+          "enum": [
+            "solid",
+            "outline",
+            "ghost"
+          ]
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "BlessSteps": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "orientation": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "BlessTimeline": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              },
+              "datetime": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "color": {
+                "enum": [
+                  "text",
+                  "accent",
+                  "danger",
+                  "warning",
+                  "success",
+                  "info"
+                ]
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "BlessCompare": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "orientation": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "BlessDataTable": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "caption": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "sortable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "key",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "rowKey": {
+          "type": "string"
+        },
+        "pageSize": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "searchable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "columns",
+        "rows",
+        "rowKey"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

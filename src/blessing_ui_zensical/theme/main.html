@@ -1,0 +1,4 @@
+{# The parent has no block for attributes on the html element. #}
+{% set attrs %}data-palette="{{ config.extra.blessing_palette | default('megumi') | e }}" data-motion="{{ config.extra.blessing_motion | default('default') | e }}"{% if config.extra.blessing_flair %} data-flair=""{% endif %}{% endset %}
+{% set page_html %}{% include "blessing.html" %}{% endset %}
+{{ page_html | replace('<html ', '<html ' ~ attrs ~ ' ') | safe }}

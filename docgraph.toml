@@ -1,0 +1,29 @@
+[nodes.PLAN]
+desc = "Architecture and implementation plan"
+rules = [
+  { dir = "to", targets = ["SEC", "CONTRACT", "MS", "PROOF"] },
+]
+
+[nodes.SEC]
+desc = "Document section"
+rules = [
+  { dir = "to", targets = ["SEC", "CONTRACT", "MS", "PROOF"] },
+]
+
+[nodes.CONTRACT]
+desc = "Formal Hoare contract"
+rules = [
+  { dir = "to", targets = ["SEC", "CONTRACT", "PROOF"] },
+]
+
+[nodes.MS]
+desc = "Implementation milestone"
+rules = [
+  { dir = "to", targets = ["SEC", "CONTRACT", "MS", "PROOF"] },
+]
+
+[nodes.PROOF]
+desc = "Proof plan"
+rules = [
+  { dir = "to", targets = ["SEC", "CONTRACT", "MS"] },
+]

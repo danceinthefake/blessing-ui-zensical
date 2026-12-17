@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+.cache/
+node_modules/
+dist/
+example/site/
+test-results/
+playwright-report/
+src/blessing_ui_zensical/theme/assets/

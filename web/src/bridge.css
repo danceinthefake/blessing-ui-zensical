@@ -1,0 +1,149 @@
+@import 'blessing-ui/tokens.css';
+/* DataTable uses shared table classes without importing their stylesheet. */
+@import '../node_modules/blessing-ui/dist/_core/styles/components/BlessTable.css';
+
+:root,
+html body,
+body[data-md-color-scheme],
+body[data-md-color-primary][data-md-color-accent] {
+  --md-text-font-family: var(--bless-font-sans);
+  --md-code-font-family: var(--bless-font-mono);
+  --md-default-bg-color: var(--bless-color-bg);
+  --md-default-fg-color: var(--bless-color-text);
+  --md-default-fg-color--light: var(--bless-color-text-muted);
+  --md-default-fg-color--lighter: var(--bless-color-border);
+  --md-default-fg-color--lightest: var(--bless-color-border);
+  --md-primary-fg-color: var(--bless-color-accent-text);
+  --md-primary-bg-color: var(--bless-color-bg);
+  --md-accent-fg-color: var(--bless-color-accent-text);
+  --md-accent-bg-color: var(--bless-color-bg);
+  --md-code-bg-color: var(--bless-color-surface);
+  --md-code-fg-color: var(--bless-color-text);
+  --md-typeset-color: var(--bless-color-text);
+  --md-typeset-a-color: var(--bless-color-accent-text);
+  --md-typeset-table-color: var(--bless-color-border);
+}
+body {
+  font-family: var(--bless-font-sans);
+}
+.md-typeset :is(h1, h2) {
+  font-family: var(--bless-font-serif);
+  color: var(--bless-color-text);
+}
+.md-typeset :is(.admonition, details, pre > code, table:not([class])) {
+  background: var(--bless-color-surface);
+  border: 1px solid var(--bless-color-border);
+  border-radius: 12px;
+}
+.md-typeset .admonition {
+  border-inline-start: 4px solid var(--bless-color-accent);
+}
+.md-typeset .tabbed-labels,
+.md-nav {
+  border-color: var(--bless-color-border);
+}
+.md-nav__link--active,
+.md-typeset .tabbed-labels label:hover {
+  color: var(--bless-color-accent-text);
+}
+.bless-island {
+  display: flow-root;
+  margin-block: var(--bless-space-6);
+  line-height: var(--bless-leading-normal);
+}
+.bless-island:has(> .bless-card > .bless-card__label) {
+  padding-block-start: var(--bless-space-3);
+}
+.bless-island > .bless-body {
+  margin-block-end: var(--bless-space-3);
+}
+.bless-body > :first-child {
+  margin-block-start: 0;
+}
+.bless-body > :last-child {
+  margin-block-end: 0;
+}
+
+/* Remove article-only decorations from component markup. Markdown inside
+   .bless-body retains the normal prose, list and inline code rules. */
+.bless-island[data-bless]
+  :is(.bless-steps, .bless-timeline, .bless-pagination__list)
+  > li {
+  margin: 0;
+}
+.bless-island[data-bless] figure:is(.bless-novel, .bless-code) {
+  width: auto;
+  text-align: start;
+}
+.bless-island[data-bless] figcaption:is(.bless-novel__name, .bless-code__head) {
+  max-width: none;
+  margin: 0;
+  font-style: normal;
+}
+.bless-island figure.bless-code {
+  display: block;
+}
+.bless-island[data-bless] .bless-code__pre > code {
+  all: unset;
+}
+.bless-island[data-bless] .bless-code__head,
+.bless-island[data-bless] .bless-datatable__pager {
+  flex-wrap: wrap;
+}
+.bless-island[data-bless] .bless-code__tabs {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.bless-island[data-bless] details.bless-collapsible {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  border-width: 0 0 var(--bless-border-width);
+  background: transparent;
+  box-shadow: none;
+}
+.bless-island[data-bless] details.bless-collapsible > summary {
+  margin: 0;
+  border: 0;
+  background-color: transparent;
+}
+.bless-island[data-bless] details.bless-collapsible > summary:hover {
+  background-color: var(--bless-color-hover);
+}
+.bless-island .bless-datatable__search {
+  flex: 1 1 8rem;
+  max-width: 240px;
+  min-width: 0;
+}
+.bless-island[data-bless] .bless-collapsible__summary::before,
+.bless-island[data-bless] .bless-collapsible__summary::after {
+  content: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  body *,
+  body *::before,
+  body *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.palette-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.palette-samples span {
+  border-top: 8px solid var(--bless-color-accent);
+  padding: 8px;
+}
+.md-nav .md-nav__link.md-nav__link--active {
+  background: var(--bless-color-surface);
+  color: var(--bless-color-accent-text);
+}
+.bless-island[data-bless] figcaption.bless-novel__name {
+  background: var(--bless-color-accent-text);
+  color: var(--bless-color-bg);
+}

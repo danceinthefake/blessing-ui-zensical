@@ -1,0 +1,27 @@
+{
+  "name": "blessing-ui-zensical-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "blessing-ui": "0.15.0",
+    "svelte": "^5.50.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4",
+    "@playwright/test": "1.65.0",
+    "@sveltejs/vite-plugin-svelte": "^6",
+    "@types/node": "^24",
+    "jsdom": "^28",
+    "postcss": "^8.5.35",
+    "svelte-check": "^4",
+    "typescript": "^5",
+    "vite": "^7",
+    "vitest": "^4"
+  }
+}

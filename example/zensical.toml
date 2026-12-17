@@ -1,0 +1,42 @@
+[project]
+site_url = "http://127.0.0.1:8271/"
+site_name = "Blessing UI"
+extra_css = ["assets/preview.css"]
+extra_javascript = ["assets/preview.js"]
+nav = [
+  {"Home" = "index.md"},
+  {"Theme" = "theme.md"},
+  {"Components" = "components.md"},
+  {"Reading" = "reading.md"},
+  {"Controls" = "controls.md"},
+  {"Tables" = "tables.md"},
+]
+
+[project.theme]
+name = "blessing-ui"
+features = ["navigation.instant"]
+
+[[project.theme.palette]]
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to golden hour"
+
+[[project.theme.palette]]
+scheme = "golden"
+toggle.icon = "lucide/sunset"
+toggle.name = "Switch to night"
+
+[[project.theme.palette]]
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to daylight"
+
+[project.extra]
+blessing_palette = "megumi"
+blessing_motion = "default"
+blessing_flair = false
+
+[project.markdown_extensions.blessing_ui]
+strict = true
+
+[project.markdown_extensions.admonition]

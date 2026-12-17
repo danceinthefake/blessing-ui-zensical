@@ -1,0 +1,44 @@
+.preview-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 16px;
+  border: 1px solid var(--bless-color-border);
+  border-radius: 12px;
+  background: var(--bless-color-surface);
+  font-size: var(--bless-text-sm);
+  font-weight: 600;
+}
+.preview-panel label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.preview-panel :is(button, select) {
+  appearance: auto;
+  border: 1px solid var(--bless-color-text-muted);
+  border-radius: 8px;
+  padding: 8px;
+  font: inherit;
+  background: var(--bless-color-bg);
+  color: var(--bless-color-text);
+  cursor: pointer;
+}
+.preview-panel input {
+  appearance: auto;
+  accent-color: var(--bless-color-accent-text);
+  width: 16px;
+  height: 16px;
+}
+.preview-panel :focus-visible {
+  outline: 2px solid var(--bless-color-accent-text);
+  outline-offset: 4px;
+}
+.preview-tools ~ .bless-island {
+  max-width: var(--preview-width, 100%);
+}
+.preview-outlines .preview-tools ~ .bless-island {
+  outline: 1px dashed var(--bless-color-accent-text);
+  outline-offset: 4px;
+}
