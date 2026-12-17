@@ -65,15 +65,27 @@ test('navigation during a lazy import leaves the detached fallback intact', asyn
   expect(host.innerHTML).toBe('Pending')
 })
 
-test('custom islands wait in pending state until registered', async () => {
+test('custom islands wait in pending state until registered with a mount adapter', async () => {
   document.body.innerHTML =
     '<div data-bless="CustomWidget" data-bless-custom data-props=\'{"label":"Hi"}\'>Fallback</div>'
   const host = document.body.firstElementChild!
   await refresh()
   expect(host.getAttribute('data-bless-state')).toBe('pending')
 
+  let disposed = false
   const { register } = await import('../../web/src/runtime')
-  register('CustomWidget', () => registry.BlessBadge() as Promise<{ default: unknown }>)
+  register('CustomWidget', {
+    mount(target, props) {
+      target.textContent = String(props.label)
+      return () => {
+        disposed = true
+      }
+    },
+  })
   await new Promise((r) => setTimeout(r, 10))
   expect(host.getAttribute('data-bless-state')).toBe('mounted')
+  expect(host.textContent).toBe('Hi')
+  host.remove()
+  await emit()
+  expect(disposed).toBe(true)
 })

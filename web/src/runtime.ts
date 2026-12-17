@@ -4,9 +4,14 @@ import { registry } from './registry'
 import { syncTheme } from './sync'
 
 type IslandLoader = () => Promise<{ default: unknown }>
+type CustomCleanup = () => void | Promise<void>
+type CustomAdapter = {
+  mount(target: HTMLElement, props: Record<string, unknown>, bodyHtml: string): CustomCleanup | void
+}
+type RegisteredIsland = IslandLoader | CustomAdapter
 
 interface BlessingIslandsApi {
-  register(name: string, loader: IslandLoader): void
+  register(name: string, entry: RegisteredIsland): void
   refresh(): Promise<void>
 }
 
@@ -17,11 +22,11 @@ declare global {
   }
 }
 
-const customRegistry = new Map<string, IslandLoader>()
-const active = new Map<HTMLElement, { instance: object; fallback: string }>()
+const customRegistry = new Map<string, RegisteredIsland>()
+const active = new Map<HTMLElement, { dispose: () => void; fallback: string }>()
 
-export function register(name: string, loader: IslandLoader) {
-  customRegistry.set(name, loader)
+export function register(name: string, entry: RegisteredIsland) {
+  customRegistry.set(name, entry)
   const candidates = document.querySelectorAll<HTMLElement>(
     '[data-bless][data-bless-state="pending"], [data-bless][data-bless-state="error"]',
   )
@@ -34,10 +39,10 @@ export function register(name: string, loader: IslandLoader) {
 }
 
 export async function refresh() {
-  for (const [host, { instance, fallback }] of active) {
+  for (const [host, { dispose, fallback }] of active) {
     if (host.isConnected) continue
     active.delete(host)
-    void unmount(instance)
+    dispose()
     host.innerHTML = fallback
     delete host.dataset.blessState
   }
@@ -49,17 +54,33 @@ export async function refresh() {
 
 async function activate(host: HTMLElement) {
   const name = host.dataset.bless!
-  const loader = resolveLoader(name)
-  if (!loader && host.dataset.blessCustom !== undefined) {
+  const entry = resolveEntry(name)
+  if (!entry && host.dataset.blessCustom !== undefined) {
     host.dataset.blessState = 'pending'
     return
   }
   host.dataset.blessState = 'loading'
   const fallback = host.innerHTML
   try {
-    if (!loader) throw new Error('Unknown component')
-    const props = JSON.parse(host.dataset.props ?? '{}')
-    const module = await loader()
+    if (!entry) throw new Error('Unknown component')
+    const props = JSON.parse(host.dataset.props ?? '{}') as Record<string, unknown>
+
+    if (typeof entry !== 'function') {
+      host.querySelector(':scope > [data-bless-fallback]')?.remove()
+      const html = host.innerHTML.trim()
+      host.replaceChildren()
+      const cleanup = entry.mount(host, props, html)
+      active.set(host, {
+        dispose: () => {
+          if (typeof cleanup === 'function') void cleanup()
+        },
+        fallback,
+      })
+      host.dataset.blessState = 'mounted'
+      return
+    }
+
+    const module = await entry()
     if (!host.isConnected) {
       delete host.dataset.blessState
       return
@@ -70,7 +91,7 @@ async function activate(host: HTMLElement) {
     if (html) props.children = bodySnippet(name, host, html)
     host.replaceChildren()
     const instance = mount(module.default as Component, { target: host, props })
-    active.set(host, { instance, fallback })
+    active.set(host, { dispose: () => void unmount(instance), fallback })
     host.dataset.blessState = 'mounted'
   } catch (error) {
     if (host.innerHTML !== fallback) host.innerHTML = fallback
@@ -79,7 +100,7 @@ async function activate(host: HTMLElement) {
   }
 }
 
-function resolveLoader(name: string): IslandLoader | undefined {
+function resolveEntry(name: string): RegisteredIsland | undefined {
   if (customRegistry.has(name)) return customRegistry.get(name)
   if (Object.hasOwn(registry, name)) {
     return registry[name as keyof typeof registry] as IslandLoader
