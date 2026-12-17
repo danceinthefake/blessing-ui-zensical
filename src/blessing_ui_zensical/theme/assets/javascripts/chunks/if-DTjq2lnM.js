@@ -1,0 +1,1 @@
+import{I as i,J as t,K as u}from"../blessing-islands.js";function h(e,s,c=!1){var f=new u(e),l=c?t:0;function n(a,r){f.ensure(a,r)}i(()=>{var a=!1;s((r,o=0)=>{a=!0,n(o,r)}),a||n(-1,null)},l)}export{h as i};

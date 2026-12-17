@@ -1,0 +1,1 @@
+import{y as r}from"../blessing-islands.js";const o=Symbol("bless-link"),u=t=>!/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(t);function d(){let t;try{t=r(o)}catch{t=void 0}return(n,e,i="a",s)=>n?t&&!e&&s===void 0&&u(n)?{is:t,attrs:{to:n}}:{is:"a",attrs:{href:n,target:e?"_blank":void 0,rel:e?"noopener":void 0}}:{is:i,attrs:{}}}export{d as u};

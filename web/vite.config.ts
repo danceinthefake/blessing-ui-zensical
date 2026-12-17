@@ -42,7 +42,7 @@ function adaptComponents(root: Root) {
   root.walkRules((rule) => {
     const file = rule.source?.input.file?.replaceAll('\\', '/') ?? ''
     if (
-      !/\/Bless(Accordion|Collapsible|CodeBlock|Eyecatch|NovelBox|Pagination|Steps|Timeline)\.css$/.test(
+      !/\/Bless(Accordion|Breadcrumb|Collapsible|CodeBlock|Descriptions|DocumentStatus|Eyecatch|FeatureGrid|List|ListItem|MeterGroup|NovelBox|Pagination|RecordHeader|Stat|Steps|Timeline)\.css$/.test(
         file,
       )
     )

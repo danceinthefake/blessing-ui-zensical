@@ -1,10 +1,13 @@
 {% extends "base.html" %}
 {% block fonts %}
+  {% if config.extra.blessing_fonts | default(true) %}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+  {% endif %}
 {% endblock %}
 {% block extrahead %}
   {{ super() }}
   <link rel="stylesheet" href="{{ 'assets/stylesheets/blessing-zensical.css' | url }}">
+  {% include "blessing_head.html" ignore missing %}
 {% endblock %}
 {% block scripts %}
   {{ super() }}

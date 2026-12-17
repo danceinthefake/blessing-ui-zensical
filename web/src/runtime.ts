@@ -3,13 +3,35 @@ import { createRawSnippet, mount, unmount, type Component } from 'svelte'
 import { registry } from './registry'
 import { syncTheme } from './sync'
 
+type IslandLoader = () => Promise<{ default: unknown }>
+
+interface BlessingIslandsApi {
+  register(name: string, loader: IslandLoader): void
+  refresh(): Promise<void>
+}
+
 declare global {
   interface Window {
     document$?: { subscribe(callback: () => void): unknown }
+    BlessingIslands?: BlessingIslandsApi
   }
 }
 
+const customRegistry = new Map<string, IslandLoader>()
 const active = new Map<HTMLElement, { instance: object; fallback: string }>()
+
+export function register(name: string, loader: IslandLoader) {
+  customRegistry.set(name, loader)
+  const candidates = document.querySelectorAll<HTMLElement>(
+    '[data-bless][data-bless-state="pending"], [data-bless][data-bless-state="error"]',
+  )
+  for (const host of candidates) {
+    if (host.dataset.bless === name) {
+      delete host.dataset.blessState
+    }
+  }
+  void refresh()
+}
 
 export async function refresh() {
   for (const [host, { instance, fallback }] of active) {
@@ -27,12 +49,17 @@ export async function refresh() {
 
 async function activate(host: HTMLElement) {
   const name = host.dataset.bless!
+  const loader = resolveLoader(name)
+  if (!loader && host.dataset.blessCustom !== undefined) {
+    host.dataset.blessState = 'pending'
+    return
+  }
   host.dataset.blessState = 'loading'
   const fallback = host.innerHTML
   try {
-    if (!Object.hasOwn(registry, name)) throw new Error('Unknown component')
+    if (!loader) throw new Error('Unknown component')
     const props = JSON.parse(host.dataset.props ?? '{}')
-    const module = await registry[name as keyof typeof registry]()
+    const module = await loader()
     if (!host.isConnected) {
       delete host.dataset.blessState
       return
@@ -52,6 +79,14 @@ async function activate(host: HTMLElement) {
   }
 }
 
+function resolveLoader(name: string): IslandLoader | undefined {
+  if (customRegistry.has(name)) return customRegistry.get(name)
+  if (Object.hasOwn(registry, name)) {
+    return registry[name as keyof typeof registry] as IslandLoader
+  }
+  return undefined
+}
+
 function bodySnippet(name: string, host: HTMLElement, html: string) {
   const inline = ['BlessBadge', 'BlessGlossary', 'BlessSpoiler'].includes(name)
   const tag = inline ? 'span' : 'div'
@@ -64,6 +99,7 @@ function bodySnippet(name: string, host: HTMLElement, html: string) {
 
 function start() {
   syncTheme()
+  window.BlessingIslands = { register, refresh }
   window.document$?.subscribe(refresh)
   void refresh()
 }

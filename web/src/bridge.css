@@ -156,3 +156,23 @@ body {
   background: var(--bless-color-accent-text);
   color: var(--bless-color-bg);
 }
+.bless-island[data-bless] .bless-breadcrumb__list,
+.bless-island[data-bless] .bless-list,
+.bless-island[data-bless] .bless-doc-status__list,
+.bless-island[data-bless] .bless-record__facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bless-island[data-bless] :is(.bless-breadcrumb__list, .bless-list, .bless-doc-status__list) > li {
+  margin: 0;
+}
+.bless-listitem-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bless-listitem-desc {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
