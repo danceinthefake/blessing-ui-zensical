@@ -178,7 +178,7 @@ body {
 }
 
 /* Desktop collapsible primary navigation sidebar (mobile uses Zensical's native drawer). */
-.bless-sidebar-toggle {
+.md-header__inner .bless-sidebar-toggle {
   display: none;
 }
 
@@ -199,6 +199,12 @@ body {
     transition: background var(--bless-duration-base) var(--bless-ease-out),
       border-color var(--bless-duration-base) var(--bless-ease-out),
       color var(--bless-duration-base) var(--bless-ease-out);
+  }
+  .md-header__inner .bless-sidebar-toggle svg {
+    fill: none;
+    stroke: currentColor;
+    width: 18px;
+    height: 18px;
   }
   .md-header__inner .bless-sidebar-toggle:hover {
     background: var(--bless-color-hover);
