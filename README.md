@@ -72,3 +72,23 @@ uv build
 sh tests/wheel.sh
 docgraph check .
 ```
+
+## Release to PyPI
+
+The [release workflow](.github/workflows/release.yml) publishes to PyPI through GitHub OIDC Trusted Publishing when you push a `v*` tag.
+
+Before the first release, configure Trusted Publishing once:
+
+1. Open your PyPI account publishing page and add a pending publisher for `blessing-ui-zensical`.
+2. Set the GitHub owner to `danceinthefake` and the repository name to `blessing-ui-zensical`.
+3. Set the workflow name to `release.yml` and the environment name to `pypi`.
+4. Open the GitHub repository settings and create an environment named `pypi`.
+
+To publish a new version, update `version` in `pyproject.toml`, commit the change, and push a matching tag:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The workflow runs the full verification suite, makes sure that the tag matches `pyproject.toml`, builds the distributions, and publishes them to PyPI.
