@@ -2,7 +2,7 @@
 
 The app bundles dependencies which contain the following licenses:
 
-## blessing-ui - 0.15.0 (MIT)
+## blessing-ui - 0.16.0 (MIT)
 
 MIT License
 

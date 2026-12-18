@@ -9,7 +9,7 @@
     "check": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "blessing-ui": "0.15.0",
+    "blessing-ui": "0.16.0",
     "svelte": "^5.50.0"
   },
   "devDependencies": {
