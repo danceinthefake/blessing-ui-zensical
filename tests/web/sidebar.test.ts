@@ -23,7 +23,17 @@ function setupDom(sidebarHidden = false) {
         <div class="md-header__title">Docs</div>
       </nav>
     </header>
-    <div class="md-sidebar md-sidebar--primary" ${sidebarHidden ? 'hidden' : ''}></div>
+    <div class="md-sidebar md-sidebar--primary" ${sidebarHidden ? 'hidden' : ''}>
+      <div class="md-sidebar__inner">
+        <nav class="md-nav md-nav--primary"></nav>
+      </div>
+    </div>
+    <div class="md-content">
+      <article class="md-content__inner">
+        <a id="__skip" tabindex="-1"></a>
+        <h1>Page</h1>
+      </article>
+    </div>
   `
 }
 
@@ -32,21 +42,35 @@ describe('desktop sidebar collapse toggle', () => {
     setupDom(false)
   })
 
-  it('mounts button in header, toggles collapsed state, and persists to localStorage', () => {
+  it('mounts sidebar header and reopen pill without modifying header, and persists state', () => {
     initSidebarToggle()
-    const btn = document.querySelector<HTMLButtonElement>('.bless-sidebar-toggle')
-    expect(btn).toBeTruthy()
-    expect(btn?.getAttribute('aria-expanded')).toBe('true')
+    expect(document.querySelector('.md-header__inner .bless-sidebar-toggle')).toBeNull()
 
-    btn?.click()
+    const collapseBtn = document.querySelector<HTMLButtonElement>('.bless-sidebar-toggle--collapse')
+    const reopenBtn = document.querySelector<HTMLButtonElement>('.bless-sidebar-reopen')
+    expect(collapseBtn).toBeTruthy()
+    expect(reopenBtn).toBeTruthy()
+    expect(collapseBtn?.getAttribute('aria-expanded')).toBe('true')
+    expect(reopenBtn?.getAttribute('aria-expanded')).toBe('true')
+
+    collapseBtn?.click()
     expect(document.documentElement.dataset.blessSidebar).toBe('collapsed')
-    expect(btn?.getAttribute('aria-expanded')).toBe('false')
+    expect(collapseBtn?.getAttribute('aria-expanded')).toBe('false')
+    expect(reopenBtn?.getAttribute('aria-expanded')).toBe('false')
     expect(localStorage.getItem('bless-sidebar-collapsed')).toBe('1')
 
-    btn?.click()
+    reopenBtn?.click()
     expect(document.documentElement.dataset.blessSidebar).toBeUndefined()
-    expect(btn?.getAttribute('aria-expanded')).toBe('true')
+    expect(collapseBtn?.getAttribute('aria-expanded')).toBe('true')
+    expect(reopenBtn?.getAttribute('aria-expanded')).toBe('true')
     expect(localStorage.getItem('bless-sidebar-collapsed')).toBe('0')
+  })
+
+  it('stays idempotent when initialized twice on the same document', () => {
+    initSidebarToggle()
+    initSidebarToggle()
+    expect(document.querySelectorAll('.bless-sidebar-head')).toHaveLength(1)
+    expect(document.querySelectorAll('.bless-sidebar-reopen-bar')).toHaveLength(1)
   })
 
   it('toggles on backslash key outside form fields and ignores inputs', () => {
@@ -64,11 +88,13 @@ describe('desktop sidebar collapse toggle', () => {
   it('does not render when sidebar is hidden or opt-out is set', () => {
     setupDom(true)
     initSidebarToggle()
-    expect(document.querySelector('.bless-sidebar-toggle')).toBeNull()
+    expect(document.querySelector('.bless-sidebar-head')).toBeNull()
+    expect(document.querySelector('.bless-sidebar-reopen-bar')).toBeNull()
 
     setupDom(false)
     document.documentElement.dataset.blessSidebarToggle = 'off'
     initSidebarToggle()
-    expect(document.querySelector('.bless-sidebar-toggle')).toBeNull()
+    expect(document.querySelector('.bless-sidebar-head')).toBeNull()
+    expect(document.querySelector('.bless-sidebar-reopen-bar')).toBeNull()
   })
 })
