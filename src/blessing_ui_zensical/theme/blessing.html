@@ -6,6 +6,11 @@
 {% endblock %}
 {% block extrahead %}
   {{ super() }}
+  {% if config.extra.blessing_sidebar_toggle | default(true) %}
+  <script>try{if(localStorage.getItem("bless-sidebar-collapsed")==="1")document.documentElement.dataset.blessSidebar="collapsed";}catch(e){}</script>
+  {% else %}
+  <script>document.documentElement.dataset.blessSidebarToggle="off";</script>
+  {% endif %}
   <link rel="stylesheet" href="{{ 'assets/stylesheets/blessing-zensical.css' | url }}">
   {% include "blessing_head.html" ignore missing %}
 {% endblock %}

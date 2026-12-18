@@ -1,6 +1,7 @@
 import './bridge.css'
 import { createRawSnippet, mount, unmount, type Component } from 'svelte'
 import { registry } from './registry'
+import { initSidebarToggle } from './sidebar'
 import { syncTheme } from './sync'
 
 type IslandLoader = () => Promise<{ default: unknown }>
@@ -120,8 +121,12 @@ function bodySnippet(name: string, host: HTMLElement, html: string) {
 
 function start() {
   syncTheme()
+  initSidebarToggle()
   window.BlessingIslands = { register, refresh }
-  window.document$?.subscribe(refresh)
+  window.document$?.subscribe(() => {
+    initSidebarToggle()
+    return refresh()
+  })
   void refresh()
 }
 

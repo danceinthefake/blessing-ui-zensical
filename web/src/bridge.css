@@ -176,3 +176,44 @@ body {
   font-size: var(--bless-text-xs);
   color: var(--bless-color-text-muted);
 }
+
+/* Desktop collapsible primary navigation sidebar (mobile uses Zensical's native drawer). */
+.bless-sidebar-toggle {
+  display: none;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-header__inner .bless-sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: 0 0.25rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--bless-radius-pill);
+    background: transparent;
+    color: var(--bless-color-text);
+    cursor: pointer;
+    transition: background var(--bless-duration-base) var(--bless-ease-out),
+      border-color var(--bless-duration-base) var(--bless-ease-out),
+      color var(--bless-duration-base) var(--bless-ease-out);
+  }
+  .md-header__inner .bless-sidebar-toggle:hover {
+    background: var(--bless-color-hover);
+    border-color: var(--bless-color-border);
+  }
+  .md-header__inner .bless-sidebar-toggle:focus-visible {
+    outline: 2px solid var(--bless-color-accent);
+    outline-offset: 2px;
+  }
+  html[data-bless-sidebar='collapsed'] .md-header__inner .bless-sidebar-toggle {
+    color: var(--bless-color-accent-text);
+    background: color-mix(in srgb, var(--bless-color-accent) 12%, transparent);
+    border-color: color-mix(in srgb, var(--bless-color-accent) 30%, transparent);
+  }
+  html[data-bless-sidebar='collapsed'] .md-sidebar--primary {
+    display: none;
+  }
+}
