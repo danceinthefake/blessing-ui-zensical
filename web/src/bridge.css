@@ -101,6 +101,7 @@ body {
   max-width: 100%;
   overflow-x: auto;
 }
+.md-typeset details.bless-collapsible,
 .bless-island[data-bless] details.bless-collapsible {
   margin: 0;
   padding: 0;
@@ -109,21 +110,32 @@ body {
   background: transparent;
   box-shadow: none;
 }
+.md-typeset details.bless-collapsible > summary.bless-collapsible__summary,
 .bless-island[data-bless] details.bless-collapsible > summary {
-  /* Leave room for the rotated arrow inside Zensical's clipped summary. */
+  /* Restore flex row and leave room for the rotated arrow inside Zensical's summary. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding-inline-end: var(--bless-space-2);
   margin: 0;
   border: 0;
   background-color: transparent;
 }
+.md-typeset details.bless-collapsible > summary.bless-collapsible__summary:hover,
 .bless-island[data-bless] details.bless-collapsible > summary:hover {
   background-color: var(--bless-color-hover);
+}
+.md-typeset details.bless-collapsible .bless-collapsible__chevron {
+  display: inline-block;
+  flex: none;
 }
 .bless-island .bless-datatable__search {
   flex: 1 1 8rem;
   max-width: 240px;
   min-width: 0;
 }
+.md-typeset details.bless-collapsible > summary.bless-collapsible__summary::before,
+.md-typeset details.bless-collapsible > summary.bless-collapsible__summary::after,
 .bless-island[data-bless] .bless-collapsible__summary::before,
 .bless-island[data-bless] .bless-collapsible__summary::after {
   content: none;
@@ -159,13 +171,53 @@ body {
 .bless-island[data-bless] .bless-breadcrumb__list,
 .bless-island[data-bless] .bless-list,
 .bless-island[data-bless] .bless-doc-status__list,
-.bless-island[data-bless] .bless-record__facts {
+.bless-island[data-bless] .bless-record__facts,
+.md-typeset ol.bless-thread,
+.md-typeset ul.bless-metergroup__legend {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.bless-island[data-bless] :is(.bless-breadcrumb__list, .bless-list, .bless-doc-status__list) > li {
+.md-typeset ol.bless-thread {
+  display: flex;
+  flex-direction: column;
+}
+.bless-island[data-bless] :is(.bless-breadcrumb__list, .bless-list, .bless-doc-status__list) > li,
+.md-typeset :is(ol.bless-thread, ul.bless-metergroup__legend) > li {
+  list-style: none;
   margin: 0;
+  padding: 0;
+}
+.md-typeset .bless-modal__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.md-typeset kbd.bless-kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--bless-color-text);
+  vertical-align: middle;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.md-typeset kbd.bless-kbd__key {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  vertical-align: middle;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 .bless-listitem-wrap {
   display: flex;
