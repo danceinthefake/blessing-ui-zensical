@@ -35,8 +35,57 @@ body {
   border: 1px solid var(--bless-color-border);
   border-radius: 12px;
 }
+.md-typeset :is(.admonition, details:not(.bless-collapsible)) {
+  font-size: 0.8rem;
+  line-height: var(--bless-leading-normal);
+}
+.md-typeset :is(.admonition-title, details:not(.bless-collapsible) > summary) {
+  font-size: 0.8rem;
+  font-weight: var(--bless-font-weight-bold);
+}
 .md-typeset .admonition {
   border-inline-start: 4px solid var(--bless-color-accent);
+}
+.md-typeset__table {
+  display: block;
+  width: 100%;
+}
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--bless-font-sans);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  overflow: hidden;
+  box-shadow: none;
+}
+.md-typeset table:not([class]) th {
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-bottom: 2px solid var(--bless-color-rule, var(--bless-color-border));
+  background: var(--bless-color-surface-2);
+  color: var(--bless-color-text-muted);
+  font-size: 0.72rem;
+  font-weight: var(--bless-font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.md-typeset table:not([class]) td {
+  padding: 0.6rem 0.8rem;
+  border: 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--bless-color-border);
+  color: var(--bless-color-text);
+  vertical-align: top;
+}
+.md-typeset table:not([class]) tbody tr:last-child td {
+  border-bottom: 0;
+}
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--bless-color-hover);
+  box-shadow: none;
 }
 .md-typeset .tabbed-labels,
 .md-nav {
@@ -78,8 +127,16 @@ body {
   > li {
   margin: 0;
 }
-.bless-island[data-bless] figure:is(.bless-novel, .bless-code) {
+.bless-island[data-bless] figure:is(.bless-novel, .bless-code, .bless-gherkin) {
   width: auto;
+  text-align: start;
+}
+.md-typeset figure.bless-gherkin {
+  margin: 0;
+  text-align: start;
+}
+.md-typeset .bless-gherkin__pre {
+  margin: 0;
   text-align: start;
 }
 .bless-island[data-bless] figcaption:is(.bless-novel__name, .bless-code__head) {
@@ -93,6 +150,18 @@ body {
 .bless-island[data-bless] .bless-code__pre > code {
   all: unset;
 }
+.md-typeset .bless-gherkin__pre > code,
+.bless-island[data-bless] .bless-gherkin__pre > code {
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
 .bless-island[data-bless] .bless-code__head,
 .bless-island[data-bless] .bless-datatable__pager {
   flex-wrap: wrap;
@@ -101,6 +170,7 @@ body {
   max-width: 100%;
   overflow-x: auto;
 }
+.md-typeset details.bless-collapsible,
 .bless-island[data-bless] details.bless-collapsible {
   margin: 0;
   padding: 0;
@@ -109,21 +179,32 @@ body {
   background: transparent;
   box-shadow: none;
 }
+.md-typeset details.bless-collapsible > summary.bless-collapsible__summary,
 .bless-island[data-bless] details.bless-collapsible > summary {
-  /* Leave room for the rotated arrow inside Zensical's clipped summary. */
+  /* Restore flex row and leave room for the rotated arrow inside Zensical's summary. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding-inline-end: var(--bless-space-2);
   margin: 0;
   border: 0;
   background-color: transparent;
 }
+.md-typeset details.bless-collapsible > summary.bless-collapsible__summary:hover,
 .bless-island[data-bless] details.bless-collapsible > summary:hover {
   background-color: var(--bless-color-hover);
+}
+.md-typeset details.bless-collapsible .bless-collapsible__chevron {
+  display: inline-block;
+  flex: none;
 }
 .bless-island .bless-datatable__search {
   flex: 1 1 8rem;
   max-width: 240px;
   min-width: 0;
 }
+.md-typeset details.bless-collapsible > summary.bless-collapsible__summary::before,
+.md-typeset details.bless-collapsible > summary.bless-collapsible__summary::after,
 .bless-island[data-bless] .bless-collapsible__summary::before,
 .bless-island[data-bless] .bless-collapsible__summary::after {
   content: none;
@@ -155,4 +236,152 @@ body {
 .bless-island[data-bless] figcaption.bless-novel__name {
   background: var(--bless-color-accent-text);
   color: var(--bless-color-bg);
+}
+.bless-island[data-bless] .bless-breadcrumb__list,
+.bless-island[data-bless] .bless-list,
+.bless-island[data-bless] .bless-doc-status__list,
+.bless-island[data-bless] .bless-record__facts,
+.md-typeset ol.bless-thread,
+.md-typeset ul.bless-metergroup__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.md-typeset ol.bless-thread {
+  display: flex;
+  flex-direction: column;
+}
+.bless-island[data-bless] :is(.bless-breadcrumb__list, .bless-list, .bless-doc-status__list) > li,
+.md-typeset :is(ol.bless-thread, ul.bless-metergroup__legend) > li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.md-typeset .bless-modal__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.md-typeset kbd.bless-kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--bless-color-text);
+  vertical-align: middle;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.md-typeset kbd.bless-kbd__key {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  vertical-align: middle;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.bless-listitem-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bless-listitem-desc {
+  font-size: var(--bless-text-xs);
+  color: var(--bless-color-text-muted);
+}
+
+/* Desktop collapsible primary navigation sidebar (mobile uses Zensical's native drawer). */
+.bless-sidebar-head,
+.bless-sidebar-reopen-bar {
+  display: none;
+}
+
+@media screen and (min-width: 76.25em) {
+  .bless-sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.25rem 0.45rem 0.6rem;
+    margin: 0 0 0.35rem;
+    border-bottom: 1px solid var(--bless-color-border);
+  }
+  .bless-sidebar-head__label {
+    font-family: var(--bless-font-sans);
+    font-size: var(--bless-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bless-color-text-muted);
+  }
+  .bless-sidebar-toggle--collapse {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--bless-radius-sm, 8px);
+    background: transparent;
+    color: var(--bless-color-text-muted);
+    cursor: pointer;
+    transition: background var(--bless-duration-base) var(--bless-ease-out),
+      color var(--bless-duration-base) var(--bless-ease-out);
+  }
+  .bless-sidebar-toggle--collapse:hover {
+    background: var(--bless-color-hover);
+    color: var(--bless-color-text);
+  }
+  .bless-sidebar-toggle--collapse:focus-visible,
+  .bless-sidebar-reopen:focus-visible {
+    outline: 2px solid var(--bless-color-accent);
+    outline-offset: 2px;
+  }
+  .bless-sidebar-toggle--collapse svg,
+  .bless-sidebar-reopen svg {
+    fill: none;
+    stroke: currentColor;
+    flex-shrink: 0;
+  }
+  html[data-bless-sidebar='collapsed'] .md-sidebar--primary {
+    display: none;
+  }
+  html[data-bless-sidebar='collapsed'] .bless-sidebar-reopen-bar {
+    display: flex;
+    align-items: center;
+    margin: 0 0 var(--bless-space-3);
+  }
+  .bless-sidebar-reopen {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 32px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--bless-color-border);
+    border-radius: var(--bless-radius-pill);
+    background: var(--bless-color-surface);
+    color: var(--bless-color-text-muted);
+    font-family: var(--bless-font-sans);
+    font-size: var(--bless-text-xs);
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color var(--bless-duration-base) var(--bless-ease-out),
+      color var(--bless-duration-base) var(--bless-ease-out),
+      background var(--bless-duration-base) var(--bless-ease-out);
+  }
+  .bless-sidebar-reopen:hover {
+    border-color: var(--bless-color-accent);
+    color: var(--bless-color-accent-text);
+  }
 }

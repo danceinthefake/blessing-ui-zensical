@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       blessing-ui:
-        specifier: 0.15.0
-        version: 0.15.0(svelte@5.61.1)
+        specifier: 0.16.0
+        version: 0.16.0(svelte@5.61.1)
       svelte:
         specifier: ^5.50.0
         version: 5.61.1
@@ -536,8 +536,8 @@ packages:
   bidi-js@1.1.0:
     resolution: {integrity: sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg==}
 
-  blessing-ui@0.15.0:
-    resolution: {integrity: sha512-e6x0m3DS8j8KqvUB1AmkYMr+j9gWh4IMUtWG6DUm9pjesxuDPG1Yt5/xtNmQ5zaROmyShM0jEPMatvNF+zTgZg==}
+  blessing-ui@0.16.0:
+    resolution: {integrity: sha512-jD+k/uqW+sHe0E8qilAo4ypC+EASXSnqkzlj0BXBzMiggC8o9DnqUR8FD9C2ksEuCTKSgWuD17qxrdF65vknXQ==}
     engines: {node: '>=26'}
     hasBin: true
     peerDependencies:
@@ -1275,7 +1275,7 @@ snapshots:
     dependencies:
       require-from-string: 2.0.2
 
-  blessing-ui@0.15.0(svelte@5.61.1):
+  blessing-ui@0.16.0(svelte@5.61.1):
     dependencies:
       svelte: 5.61.1
 

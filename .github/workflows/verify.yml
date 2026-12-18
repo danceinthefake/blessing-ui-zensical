@@ -1,0 +1,44 @@
+name: Verify
+
+on:
+  workflow_call:
+    inputs:
+      full:
+        description: Run build, Playwright end-to-end tests, and wheel verification
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.29.0
+      - name: Install web dependencies
+        run: pnpm --dir web install --frozen-lockfile
+      - name: Run Python tests
+        run: uv run --locked pytest
+      - name: Run web type check and unit tests
+        run: pnpm --dir web check && pnpm --dir web test
+      - name: Build web assets and Python wheel
+        if: ${{ inputs.full }}
+        run: pnpm --dir web build && uv build
+      - name: Install Playwright browsers
+        if: ${{ inputs.full }}
+        run: pnpm --dir web exec playwright install --with-deps
+      - name: Run Playwright end-to-end tests
+        if: ${{ inputs.full }}
+        run: pnpm --dir web test:e2e
+      - name: Test built wheel in isolation
+        if: ${{ inputs.full }}
+        run: sh tests/wheel.sh

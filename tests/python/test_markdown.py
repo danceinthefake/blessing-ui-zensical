@@ -110,3 +110,33 @@ def test_table_fallback_uses_column_order_and_plain_text():
     assert fallback.index("<td>0</td>") < fallback.index(
         "<td>&lt;b&gt;**literal**&lt;/b&gt;</td>"
     )
+
+
+def test_expanded_manifest_and_rich_table_cells():
+    table_props = {
+        "columns": [{"key": "name", "label": "Name"}, {"key": "state", "label": "State"}],
+        "rowKey": "id",
+        "rows": [
+            {
+                "id": "1",
+                "name": {"label": "Chapter One", "href": "/ch-1/"},
+                "state": {"badge": "LIVE", "color": "success"},
+            }
+        ],
+    }
+    html = render(
+        f":::bless BlessDataTable {json.dumps(table_props)}\n:::\n\n"
+        ':::bless BlessBreadcrumb {"items":[{"label":"Home","href":"/"},{"label":"Guide"}]}\n:::\n\n'
+        ':::bless BlessCollapsible title="Details"\nInner **markdown**.\n:::\n'
+    )
+    assert "<td>Chapter One</td>" in html
+    assert "<td>LIVE</td>" in html
+    assert 'data-bless="BlessBreadcrumb"' in html
+    assert 'data-bless="BlessCollapsible"' in html
+    assert "<strong>markdown</strong>" in html
+    desc_html = render(
+        ':::bless BlessDescriptions {"columns":2,"items":[{"label":"Owner","value":"Core"}]}\n:::\n\n'
+        ':::bless BlessFeatureGrid {"columns":3,"features":[{"title":"Fast","text":"Loads quickly"}]}\n:::\n'
+    )
+    assert 'data-bless="BlessDescriptions"' in desc_html
+    assert 'data-bless="BlessFeatureGrid"' in desc_html

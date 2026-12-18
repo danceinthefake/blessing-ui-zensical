@@ -331,6 +331,15 @@
             "outline",
             "ghost"
           ]
+        },
+        "labels": {
+          "type": "object",
+          "properties": {
+            "copy": { "type": "string" },
+            "copied": { "type": "string" },
+            "copiedLive": { "type": "string" }
+          },
+          "additionalProperties": false
         }
       },
       "required": [
@@ -493,36 +502,349 @@
             "additionalProperties": false
           }
         },
-        "rows": {
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "href": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "href"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "badge": {
+                    "type": "string"
+                  },
+                  "color": {
+                    "enum": [
+                      "text",
+                      "accent",
+                      "danger",
+                      "warning",
+                      "success",
+                      "info",
+                      "badge"
+                    ]
+                  }
+                },
+                "required": [
+                  "badge"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "rowKey": {
+        "type": "string"
+      },
+      "pageSize": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "searchable": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "columns",
+      "rows",
+      "rowKey"
+    ],
+    "additionalProperties": false
+  }
+  },
+  "BlessBreadcrumb": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "href": { "type": "string" }
+            },
+            "required": ["label"],
+            "additionalProperties": false
+          }
+        },
+        "label": { "type": "string" },
+        "separator": { "type": "string" }
+      },
+      "required": ["items"],
+      "additionalProperties": false
+    }
+  },
+  "BlessCollapsible": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "name": { "type": "string" },
+        "open": { "type": "boolean" },
+        "disabled": { "type": "boolean" }
+      },
+      "required": ["title"],
+      "additionalProperties": false
+    }
+  },
+  "BlessDescriptions": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "value": { "type": ["string", "number"] },
+              "href": { "type": "string" },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": { "type": "string" },
+                    "href": { "type": "string" }
+                  },
+                  "required": ["label", "href"],
+                  "additionalProperties": false
+                }
+              },
+              "badge": { "type": "string" },
+              "badgeColor": {
+                "enum": ["text", "accent", "danger", "warning", "success", "info", "badge"]
+              }
+            },
+            "required": ["label"],
+            "additionalProperties": false
+          }
+        },
+        "columns": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "bordered": { "type": "boolean" }
+      },
+      "required": ["items"],
+      "additionalProperties": false
+    }
+  },
+  "BlessDocumentStatus": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "time": { "type": "string" }
+            },
+            "required": ["id", "label"],
+            "additionalProperties": false
+          }
+        },
+        "value": { "type": "string" },
+        "stopped": { "type": "string" }
+      },
+      "required": ["states"],
+      "additionalProperties": false
+    }
+  },
+  "BlessEmpty": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "variant": { "enum": ["outline", "plain"] }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "BlessFeatureGrid": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "features": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "text": { "type": "string" },
+              "href": { "type": "string" }
+            },
+            "required": ["title", "text"],
+            "additionalProperties": false
+          }
+        },
+        "columns": { "enum": [2, 3, 4] }
+      },
+      "required": ["features"],
+      "additionalProperties": false
+    }
+  },
+  "BlessList": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "items": {
           "type": "array",
           "items": {
             "type": "object",
-            "additionalProperties": {
-              "type": [
-                "string",
-                "number",
-                "boolean",
-                "null"
-              ]
-            }
+            "properties": {
+              "title": { "type": "string" },
+              "href": { "type": "string" },
+              "meta": { "type": "string" },
+              "badge": { "type": ["boolean", "string"] },
+              "badgeColor": {
+                "enum": ["badge", "accent", "danger", "warning", "success", "info", "text"]
+              },
+              "description": { "type": "string" }
+            },
+            "required": ["title"],
+            "additionalProperties": false
           }
         },
-        "rowKey": {
-          "type": "string"
+        "divided": { "type": "boolean" }
+      },
+      "required": ["items"],
+      "additionalProperties": false
+    }
+  },
+  "BlessMeterGroup": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "value": { "type": "number", "minimum": 0 },
+              "color": { "type": "string" }
+            },
+            "required": ["label", "value"],
+            "additionalProperties": false
+          }
         },
-        "pageSize": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "searchable": {
-          "type": "boolean"
+        "max": { "type": "number", "minimum": 0 },
+        "label": { "type": "string" },
+        "legend": { "type": "boolean" },
+        "orientation": { "enum": ["horizontal", "vertical"] }
+      },
+      "required": ["segments"],
+      "additionalProperties": false
+    }
+  },
+  "BlessReadingProgress": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "target": { "type": "string" },
+        "position": { "enum": ["fixed", "sticky"] },
+        "minutes": { "type": "boolean" },
+        "wpm": { "type": "integer", "minimum": 50 }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "BlessRecordHeader": {
+    "body": true,
+    "props": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "code": { "type": "string" },
+        "status": { "type": "string" },
+        "color": { "enum": ["text", "success", "warning", "danger"] },
+        "level": { "enum": [1, 2, 3] },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "value": { "type": "string" }
+            },
+            "required": ["label", "value"],
+            "additionalProperties": false
+          }
         }
       },
-      "required": [
-        "columns",
-        "rows",
-        "rowKey"
-      ],
+      "required": ["title"],
+      "additionalProperties": false
+    }
+  },
+  "BlessStat": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "label": { "type": "string" },
+        "value": { "type": ["string", "number"] },
+        "delta": { "type": ["string", "number"] },
+        "goodWhen": { "enum": ["up", "down"] },
+        "deltaUnit": { "type": "string" }
+      },
+      "required": ["label", "value"],
+      "additionalProperties": false
+    }
+  },
+  "BlessWatermark": {
+    "body": false,
+    "props": {
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "position": { "enum": ["top-end", "top-start", "bottom-end", "bottom-start"] }
+      },
+      "required": ["text"],
       "additionalProperties": false
     }
   }

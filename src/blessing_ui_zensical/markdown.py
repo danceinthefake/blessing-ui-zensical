@@ -126,13 +126,20 @@ def _props(raw, fields):
 
 def _fallback(node, props):
     # Text nodes keep prop values out of the Markdown/HTML parser.
-    if "columns" in props:
+    if isinstance(props.get("columns"), list):
         _table_fallback(node, props)
         return
-    records = props.get("items") or props.get("steps")
+    records = (
+        props.get("items")
+        or props.get("steps")
+        or props.get("features")
+        or props.get("states")
+        or props.get("segments")
+    )
     for record in records or [props]:
         line = " — ".join(str(v) for v in record.values() if isinstance(v, (str, int)))
-        ET.SubElement(node, "p").text = AtomicString(line)
+        if line:
+            ET.SubElement(node, "p").text = AtomicString(line)
 
 
 def _table_fallback(node, props):
@@ -154,5 +161,12 @@ def _table_fallback(node, props):
         row = ET.SubElement(body, "tr")
         for column in columns:
             value = record.get(column["key"])
-            text = "" if value is None else str(value)
-            ET.SubElement(row, "td").text = AtomicString(text)
+            ET.SubElement(row, "td").text = AtomicString(_cell_text(value))
+
+
+def _cell_text(value):
+    if value is None:
+        return ""
+    if isinstance(value, dict):
+        return str(value.get("label") or value.get("badge") or "")
+    return str(value)

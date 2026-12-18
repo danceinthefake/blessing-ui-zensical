@@ -1,0 +1,1 @@
+function o(r){if(r.key!=="ArrowLeft"&&r.key!=="ArrowRight")return r.key;const t=r.currentTarget??r.target;return!!t&&getComputedStyle(t).direction==="rtl"?r.key==="ArrowLeft"?"ArrowRight":"ArrowLeft":r.key}export{o as l};

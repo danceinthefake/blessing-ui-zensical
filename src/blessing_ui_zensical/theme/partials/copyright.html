@@ -1,0 +1,17 @@
+<div class="md-copyright">
+  {% if config.copyright %}
+    <div class="md-copyright__highlight">
+      {{ config.copyright }}
+    </div>
+  {% endif %}
+  {% if config.extra.generator | default(true) %}
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+    and
+    <a href="https://ui.blessing.id/" target="_blank" rel="noopener">
+      Blessing UI
+    </a>
+  {% endif %}
+</div>

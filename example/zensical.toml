@@ -10,6 +10,7 @@ nav = [
   {"Reading" = "reading.md"},
   {"Controls" = "controls.md"},
   {"Tables" = "tables.md"},
+  {"New" = "new-components.md"},
 ]
 
 [project.theme]
